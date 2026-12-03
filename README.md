@@ -12,7 +12,7 @@ archive against its pinned SHA-256 digest, and asks for administrator access
 when applying the configuration. It uses tools shipped with macOS.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/codingmesh/macos-egress-guard-install/main/install.sh | /bin/bash
+installer=$(curl -qfsSL https://raw.githubusercontent.com/codingmesh/macos-egress-guard-install/main/install.sh) && test -n "$installer" && /bin/bash -c "$installer"
 ```
 
 To review the script first or pin the installer itself, download it from the
@@ -22,10 +22,11 @@ also contains the archive and its checksum manifest.
 
 ### Preflight and automation
 
-Use the same command with `/bin/bash -s -- --check` to verify the archive and
-check local prerequisites without changing the firewall. For managed machines,
-`/bin/bash -s -- --non-interactive` runs the installation using an existing
-non-interactive sudo authorization. A missing authorization fails the command.
+Append `-- --check` to the command to verify the archive and check local
+prerequisites without changing the firewall. For managed machines, append
+`-- --non-interactive` to use existing non-interactive sudo authorization.
+A missing authorization fails the command. The shell starts the installer only
+after the download completes successfully.
 
 ### Status and uninstall
 
