@@ -7,7 +7,7 @@ This repository distributes the installer, documentation and versioned assets.
 
 ## Install on macOS
 
-Run as a regular user. The installer downloads v0.1.0 over HTTPS, verifies the
+Run as a regular user. The installer downloads v0.1.1 over HTTPS, verifies the
 archive against its pinned SHA-256 digest, and asks for administrator access
 when applying the configuration. It uses tools shipped with macOS.
 
@@ -16,8 +16,8 @@ installer=$(curl -qfsSL https://raw.githubusercontent.com/codingmesh/macos-egres
 ```
 
 To review the script first or pin the installer itself, download it from the
-[v0.1.0 tag](https://github.com/codingmesh/macos-egress-guard-install/blob/v0.1.0/install.sh).
-The [release](https://github.com/codingmesh/macos-egress-guard-install/releases/tag/v0.1.0)
+[v0.1.1 tag](https://github.com/codingmesh/macos-egress-guard-install/blob/v0.1.1/install.sh).
+The [release](https://github.com/codingmesh/macos-egress-guard-install/releases/tag/v0.1.1)
 also contains the archive and its checksum manifest.
 
 ### Preflight and automation
