@@ -1,13 +1,14 @@
 # macOS Egress Guard installer
 
 macOS Egress Guard uses PF and launchd to block new direct connections from
-physical network interfaces to Anthropic's documented API endpoints. Other
+physical network interfaces to Anthropic's documented API endpoints and the
+observed OpenAI API addresses. Other
 public IPv6 traffic remains subject to the Mac's existing network policy.
 This repository distributes the installer, documentation and versioned assets.
 
 ## Install on macOS
 
-Run as a regular user. The installer downloads v0.1.1 over HTTPS, verifies the
+Run as a regular user. The installer downloads v0.2.0 over HTTPS, verifies the
 archive against its pinned SHA-256 digest, and asks for administrator access
 when applying the configuration. It uses tools shipped with macOS.
 
@@ -16,8 +17,8 @@ installer=$(curl -qfsSL https://raw.githubusercontent.com/codingmesh/macos-egres
 ```
 
 To review the script first or pin the installer itself, download it from the
-[v0.1.1 tag](https://github.com/codingmesh/macos-egress-guard-install/blob/v0.1.1/install.sh).
-The [release](https://github.com/codingmesh/macos-egress-guard-install/releases/tag/v0.1.1)
+[v0.2.0 tag](https://github.com/codingmesh/macos-egress-guard-install/blob/v0.2.0/install.sh).
+The [release](https://github.com/codingmesh/macos-egress-guard-install/releases/tag/v0.2.0)
 also contains the archive and its checksum manifest.
 
 ### Preflight and automation
@@ -41,6 +42,11 @@ The tested scope is direct TCP 443 to the current IPv4 and native IPv6
 addresses of api.anthropic.com, with an ordinary connection on the physical
 interface as a control. Live NAT64 and UDP/QUIC acceptance are outside that
 result. The guard does not select a proxy exit or change DNS.
+
+OpenAI coverage is limited to two observed IPv4 addresses and two observed
+IPv6 addresses for api.openai.com, plus known NAT64 mappings. Future DNS
+answers may differ. Any service on the same IP addresses is subject to the
+same rule. This is not full coverage for ChatGPT or all OpenAI API endpoints.
 
 ## License and upstream
 

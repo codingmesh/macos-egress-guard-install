@@ -16,8 +16,8 @@ done
 [[ $(uname -s) == Darwin ]] || { echo "macOS is required." >&2; exit 1; }
 [[ $EUID != 0 ]] || { echo "Run as a regular user. The installer requests sudo locally." >&2; exit 1; }
 
-tag=v0.1.1
-sha256=56792f93edaf72594439e74011c5909ee059cf5726442d0897571c3c86681f44
+tag=v0.2.0
+sha256=7571f2d97cc1dcd12a33eee7a7edab464d19c12a18ac0fd3022ae3b0e11cb965
 archive="macos-egress-guard-$tag.tar.gz"
 url="https://github.com/codingmesh/macos-egress-guard-install/releases/download/$tag/$archive"
 work=$(mktemp -d)
